@@ -1,0 +1,1 @@
+import {content} from '../lib/db';import type {MetadataRoute} from 'next';export default async function sitemap():Promise<MetadataRoute.Sitemap>{const base=(process.env.NEXT_PUBLIC_SITE_URL||'http://localhost:3000').replace(/\/$/,'');return [{url:base},...(await content()).projects.map(p=>({url:base+'/work/'+p.slug}))]}
