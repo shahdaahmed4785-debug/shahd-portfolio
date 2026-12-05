@@ -19,3 +19,6 @@ img, video { max-width: 100%; }
   .marquee div { animation: none; }
   .lightbox { padding: 12px; }
 }
+
+/* Developer attribution */
+.end{align-items:center;flex-wrap:wrap;gap:12px}.developer-credit{font-size:13px;text-align:center}.developer-credit a{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:4px}.developer-credit a:focus-visible{outline:2px solid currentColor;outline-offset:4px}@media(max-width:700px){.end{justify-content:center;text-align:center}.developer-credit{flex-basis:100%;order:3}}
