@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next';
-import { content } from '../lib/db';
+import { publicContent } from '../lib/db';
 
 export const dynamic = 'force-dynamic';
 
@@ -18,7 +18,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
 
   try {
-    const data = await content();
+    const data = await publicContent();
 
     for (const project of data.projects ?? []) {
       if (!project.slug) continue;
