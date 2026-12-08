@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   description:
     'شهد صالح، استراتيجية المحتوى والتسويق للنمو. الجمع بين فهم الجمهور والاستراتيجية والكتابة الإبداعية وتحليل الأداء.',
 
+  alternates: {canonical: '/', languages: {ar: '/', en: '/?lang=en'}},
   openGraph: {
     title: 'Shahd Saleh | Content & Growth Marketing Strategist',
     description:

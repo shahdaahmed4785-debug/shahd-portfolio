@@ -1,15 +1,18 @@
-# Shahd Saleh — Creative Portfolio
+# Shahd Saleh — Signature / Reliability update 3.1
 
-## التشغيل والنشر
-1. فك الضغط وارفع محتويات المجلد إلى مستودع GitHub جديد (لا ترفع .env.local).
-2. أنشئ مشروع Supabase جديد. افتح SQL Editor ونفذ `supabase/setup.sql`.
-3. من Authentication > Users أنشئ حساب shahdaahmed4785@gmail.com بكلمة مرور قوية واختر تأكيد البريد. عطّل التسجيل العام من Auth settings. نفذ `supabase/owner.sql` بعد إنشاء الحساب.
-4. في Vercel اختر Add New > Project واستورد المستودع. Framework: Next.js. أضف متغيرات `.env.example` بقيم مشروعك؛ مفتاح service role سري ولا يحمل بادئة NEXT_PUBLIC. عيّن NEXT_PUBLIC_SITE_URL للرابط النهائي بدون شرطة مائلة. Deploy ثم أعد النشر عند تغيير المتغيرات.
-5. محلياً: Node 22، `npm install` ثم `npm run typecheck` و`npm run build` ثم `npm run dev`. انسخ `.env.example` إلى `.env.local` وأضف القيم إذا أردت الإدارة محلياً.
-6. افتح `/admin` وسجّل الدخول. المحتوى الأساسي موجود في الكود ويظهر قبل أول حفظ؛ عند الحفظ يصبح سجل portfolio هو المصدر. محرر JSON يسمح بتعديل البيانات الثنائية وإضافة وحذف وترتيب المشاريع. رفع الوسائط يرجع رابطاً عاماً؛ انسخه في portrait أو image أو videos أو pdf. لا ترفع ملفات سرية. الحد 4MB لتوافق حدود الطلبات في الاستضافة، للفيديوهات الكبيرة استخدم رابط MP4 مباشر HTTPS من استضافة فيديو. لا يوجد حذف فعلي للملفات من لوحة الإدارة؛ احذف غير المستخدم من Storage console بعد التأكد من الروابط.
+Based on `shahd-portfolio-main (2).zip`, the latest source supplied by the owner. The public website is `https://shahdsaleh.vercel.app/`. Existing Supabase schema and environment variable names are preserved. No destructive migration is required. Do not rerun old content updates unless you intend to overwrite those specific fields.
 
-## المحتوى
-الملف الأصلي و4 صور مضمنة من صفحاته ضمن public. لا توجد صورة شخصية مقدمة، لذا استخدمنا شعاراً حرفياً مؤقتاً. لا توجد فيديوهات مباشرة أو شهادات عملاء موثقة، لذا الأقسام تظهر فقط عند إضافتها. الأرقام من ملف ديسمبر 2026 وليست إثباتاً لنمو الحسابات. الترجمات الإنجليزية صياغة مترجمة وليست بالضرورة نصوصاً منشورة.
+## Publish on the existing GitHub main branch
+1. Keep a copy of the current main commit/last successful Vercel deployment.
+2. Extract this archive. Upload its contents to the existing repository root, replacing corresponding files. Do not create a nested project folder. Retain any repository-only files that are not in this archive unless known obsolete.
+3. Vercel: Next.js framework, root `./`, output directory override off; existing four environment variables unchanged. Deploy via main and verify Ready.
+4. If Vercel build fails, retain/promote the previous working deployment and inspect its build log. Do not disable TypeScript or RLS.
 
-## الاختبارات والحدود
-راجع TESTING.md. لا يوجد ربط فعلي بحسابات GitHub/Vercel/Supabase أو اختبار حي؛ يجب اجتياز البناء والاختبارات قبل إعلان الجاهزية. حماية نموذج التواصل مبدئية (honeypot، تحقق خادمي، حد ثلاث رسائل لكل بريد في الساعة) وليست CAPTCHA أو حماية موزعة ضد هجمات تغيير البريد. الزيارات تقريبية حسب sessionStorage ويمكن تضخيمها؛ ليست تحليلات زوار فريدين. لوحة الإدارة محرر بيانات منظم/JSON وليست CMS بصرياً كاملاً. توجد آلية لتحديث جلسة الإدارة في middleware، وتحتاج اختباراً حياً. الواجهة لا تعتمد على خطوط خارجية. راجع حقوق نشر صور العملاء وبياناتهم قبل النشر.
+## Authentication and extra administrators
+Authentication supports email/password, regardless of email provider. It is not Google OAuth. Existing authorized owners remain unchanged. An additional user needs a confirmed Auth account AND an entry in public.owners. In Supabase Authentication > Users create/confirm the intended additional email. ONLY if you wish to grant that person full owner-level access, edit the placeholder in `supabase/authorize-extra-admin.sql` and run it. This grants full portfolio editing and access to inquiries and visits. Do not authorize all registered users. Existing owner needs no SQL. Use Supabase's supported password-reset/admin user management rather than changing auth tables manually. No passwords or secret keys should be sent to chat or committed.
+
+## Development and validation
+Run `npm install`, `npm run typecheck`, `npm test`, `npm run build`, `npm audit`. The test suite uses a lightweight JSX fixture renderer and mocked route handlers, not Next.js integration tests. The optional browser fixture test uses Python Playwright and Chromium (`python tests/browser-fixtures.py /tmp/shahd-fixtures`). It renders fixture HTML without page JavaScript. For production acceptance, test actual Android Chrome/WebView, Safari, authenticated Supabase session creation and persistence, additional owner authorization, save/upload, inquiry, and SEO routes. See TESTING.md for actual test scope and remaining work.
+
+## Content and administration
+Public content is server-rendered; language, filtering and contact form use ordinary links/forms. Images open in a separate tab. A small optional client component records visits; it does not control visibility. The visual CMS uses the existing portfolio JSONB field and owner authorization, with local drafts, editable lists, uploads up to 4 MB and publish. Data already stored in Supabase takes priority. No claims of sales or unique reach are made from post views. Existing images/PDF are retained. No invented testimonials or personal photo.

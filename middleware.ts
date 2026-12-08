@@ -42,7 +42,7 @@ export async function middleware(request: NextRequest) {
     }
   });
 
-  await client.auth.getUser();
+  try { await client.auth.getUser(); } catch { /* admin route verifies authorization independently */ }
 
   return response;
 }

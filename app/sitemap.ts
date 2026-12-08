@@ -25,6 +25,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
       pages.push({
         url: `${base}/work/${project.slug}`,
+        alternates: {languages: {ar: `${base}/work/${project.slug}`, en: `${base}/work/${project.slug}?lang=en`}},
         changeFrequency: 'monthly',
         priority: 0.8,
       });
