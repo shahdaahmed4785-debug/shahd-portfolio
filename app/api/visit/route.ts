@@ -1,1 +1,12 @@
-import {service} from '../../../lib/db';export async function POST(r:Request){try{const origin=r.headers.get('origin');if(origin&&origin!==new URL(r.url).origin)return new Response(null,{status:403});const {error}=await service().from('visits').insert({});return new Response(null,{status:error?503:204})}catch{return new Response(null,{status:503})}}
+import { service } from '../../../lib/db';
+import { sameOrigin } from '../../../lib/request';
+
+export async function POST(request: Request) {
+  if (!sameOrigin(request)) return new Response(null, { status: 403 });
+  try {
+    const { error } = await service().from('visits').insert({});
+    return new Response(null, { status: error ? 503 : 204 });
+  } catch {
+    return new Response(null, { status: 503 });
+  }
+}

@@ -1,5 +1,232 @@
-import type { Content, Project, Pair } from '../lib/content';
-export default function Portfolio({c,project,lang='ar',notice='',query='',category=''}:{c:Content;project?:Project;lang?:'ar'|'en';notice?:string;query?:string;category?:string}){
-const a=lang==='ar';const t=(ar:string,en:string)=>a?ar:en;const tr=(p:Pair)=>p?.[lang]??p?.ar??'';const suffix=lang==='en'?'?lang=en':'';const home='/'+suffix;const path=project?'/work/'+project.slug:'/';const visible=c.projects.filter(p=>(!category||tr(p.category)===category)&&(!query||[tr(p.name),tr(p.category),tr(p.role)].join(' ').toLowerCase().includes(query.toLowerCase())));
-const section=(id:string,num:string,title:string,children:React.ReactNode,red=false)=><section id={id} className={'section '+(red?'red':'')}><div className="eyebrow">SHAHD / {num}</div><h2>{title}</h2>{children}</section>;
-return <main className="signature-v4" lang={lang} dir={a?'rtl':'ltr'}><div className="reading-progress" aria-hidden="true"/><header><a className="brand" href={home}>SHAHD<span>.</span><small>SALEH / CAIRO</small></a><nav><a href={home+"#about"}>{t('عني','About')}</a><a href={home+"#work"}>{t('أعمالي','Work')}</a><a href={home+"#results"}>{t('النتائج','Results')}</a><a href={home+"#contact"}>{t('تواصل','Contact')}</a></nav><a className="lang" href={path+(a?'?lang=en':'?lang=ar')} lang={a?'en':'ar'}>{a?'EN':'عربي'}</a></header>{project?<><section className="section red detail"><a href={home+"#work"}>{t('العودة للأعمال','Back to work')} ↗</a><div className="eyebrow">CASE STUDY / {tr(project.category)}</div><h1>{tr(project.name)}</h1><p>{tr(project.about)}</p></section>{section('case','01',t('خلف الكواليس','Behind the work'),<div className="split"><div><h3>{t('التحدي','Challenge')}</h3><p>{tr(project.challenge)}</p><h3>{t('الدور','My role')}</h3><p>{tr(project.role)}</p><h3>{t('التنفيذ','Execution')}</h3><ul>{project.steps.map((s,i)=><li key={i}>{tr(s)}</li>)}</ul>{project.result&&<><h3>{t('النتيجة','Result')}</h3><p>{tr(project.result)}</p></>}{project.url&&<a className="pill" href={project.url} target="_blank" rel="noreferrer">{t('عرض الحساب','View account')} ↗</a>}</div>{project.image&&<a className="imagebutton" data-lightbox="true" href={project.image} target="_blank" rel="noopener noreferrer"><img src={project.image} alt={tr(project.name)}/></a>}</div>)}{project.samples?.length?section('samples','02',t('نماذج المحتوى','Content samples'),<div className="cards">{project.samples.map((s,i)=><blockquote key={i}>{tr(s)}</blockquote>)}</div>):null}{project.videos?.length?section('videos','03',t('الفيديوهات','Videos'),<div className="cards">{project.videos.map(v=><video key={v} src={v} controls preload="none"/>)}</div>):null}</>:<><section className="hero red"><div className="eyebrow">INDEPENDENT CREATIVE / PORTFOLIO 2026</div><div className="hero-type" aria-hidden="true">WORDS / WORK</div><div className="hero-content"><div className="hero-copy"><div className="script">{t('أهلاً، أنا','Hello, I’m')}</div><h1>{tr(c.name)}</h1><p className="subtitle">{tr(c.title)}</p><p>{tr(c.tagline)}</p><div className="hero-actions"><a className="pill ivory" href="#work">{t('اكتشف أعمالي','Explore my work')} ↗</a><a className="pill outline" href="#contact">{t("خلينا نشتغل","Let’s work together")}</a></div></div>{c.portrait?<img className="portrait" src={c.portrait} alt={tr(c.name)}/>:<div className="hero-editorial"><span className="edition-label">THE CONTENT EDIT / 01</span><div className="editorial-word" lang="ar" dir="rtl">أثر<span>.</span></div><div className="editorial-rule"/><p>{t("كل كلمة لها وظيفة.","Every word has a job.")}</p><small>STRATEGY — COPY — GROWTH</small></div>}</div><div className="hero-bottom"><span>CAIRO · EGYPT</span><a href="#about">{t("اكتشف القصة","Discover the story")} ↓</a></div></section><div className="marquee" aria-label="Strategy, copywriting, creative, growth"><div aria-hidden="true">{[...c.tools,...c.tools].map((x,i)=><span key={i}>{x} / </span>)}</div></div>{section('about','01',t('عن شهد','About me'),<><div className="split"><p className="lead">{tr(c.bio)}</p><div className="skilllist">{c.skills.map((s,i)=><div key={i}><span>0{i+1}</span>{tr(s)}</div>)}</div></div><div className="stats">{c.stats.map((s,i)=><div key={i}><strong>{s.value}</strong><span>{tr(s.label)}</span></div>)}</div></>)}{section('services','02',t('ماذا أقدم؟','What I do'),<div className="service-index">{c.skills.map((s,i)=><article key={i}><small>0{i+1} / SERVICE</small><h3>{tr(s)}</h3><a href="#contact" className="service-link">{t("ناقش مشروعك","Discuss your project")} ↗</a></article>)}</div>,true)}{section('philosophy','03 / THINKING',t('المحتوى مش جدول نشر.','Content is not a calendar.'),<><p className="lead">{tr(c.philosophy)}</p><div className="strategy-index">{[t('فهم السوق والعميل','Understand the market and customer'),t('تمركز ورسالة واضحة','Clear positioning and messaging'),t('إبداع قابل للاختبار','Testable creative'),t('قياس وتحسين مستمر','Measure and improve')].map((x,i)=><details key={i}><summary><small>0{i+1}</small><h3>{x}</h3><span aria-hidden="true">+</span></summary><p>{[t("أبدأ باحتياجات الناس ومشكلاتهم، مش بفكرة البوست.","Start with real audience needs, not a post idea."),t("أحدد ما يجب أن يفهمه الجمهور ولماذا يختار البراند.","Define what the audience should understand and why they should choose the brand."),t("أحوّل الفهم لزوايا ورسائل وسكريبتات قابلة للتجربة.","Turn insight into testable angles, messages and scripts."),t("أراجع الأداء وأستخدم النتائج لتحسين المحتوى القادم.","Review performance and use it to improve the next creative.")][i]}</p></details>)}</div></>)}{c.performance.length>0&&section('results','04 / PERFORMANCE',t('نتائج تتكلم بالأرقام.','Results that speak.'),<><p className="lead">{t('أداء منشورات مختارة، موثق بلقطات من إحصائيات المنصة.','Selected post performance, documented by platform screenshots.')}</p><div className="stats result-stats"><div><strong data-counter={c.performance.reduce((n,x)=>n+x.views,0)}>{c.performance.reduce((n,x)=>n+x.views,0).toLocaleString('en-US')}</strong><span>{t('مشاهدة إجمالية','Total views')}</span></div><div><strong data-counter={c.performance.reduce((n,x)=>n+x.engagement,0)}>{c.performance.reduce((n,x)=>n+x.engagement,0).toLocaleString('en-US')}</strong><span>{t('تفاعل إجمالي','Total engagements')}</span></div><div><strong>{(100*c.performance.reduce((n,x)=>n+x.engagement,0)/Math.max(1,c.performance.reduce((n,x)=>n+x.views,0))).toFixed(2)}%</strong><span>{t('التفاعلات ÷ المشاهدات','Engagements / views')}</span></div></div><div className="performance-comparison"><h3>{t("مقارنة المشاهدات","Views by post")}</h3>{[...c.performance].sort((x,y)=>y.views-x.views).map(x=><div key={x.image}><div className="bar-label"><span>{tr(x.title)}</span><strong>{x.views.toLocaleString("en-US")}</strong></div><div className="bar-track"><span style={{width:(100*x.views/Math.max(1,...c.performance.map(p=>p.views)))+"%"}}/></div></div>)}</div><div className="results-grid">{[...c.performance].sort((x,y)=>y.views-x.views).map(x=><article className="result-card" key={x.image}><a className="imagebutton" data-lightbox="true" href={x.image} target="_blank" rel="noopener noreferrer" aria-label={t('تكبير الإثبات','Enlarge evidence')}><img src={x.image} alt={tr(x.title)} loading="lazy"/></a><div><h3>{tr(x.title)}</h3><strong>{x.views.toLocaleString('en-US')}</strong><small>{t('مشاهدة','Views')}</small><p>{x.engagement.toLocaleString('en-US')} {t('تفاعل','engagements')}</p></div></article>)}</div><p className="results-note">{t('الأرقام تخص المنشورات المختارة فقط ولا تعني وصولًا فريدًا أو مبيعات.','Figures cover selected posts only and do not represent unique reach or sales.')}</p></>)}{section('work','05',t('أعمال مختارة','Selected work'),<><form className="project-filter" method="get" action="/#work"><input type="hidden" name="lang" value={lang}/><label>{t("بحث في الأعمال","Search work")}<input name="q" defaultValue={query} maxLength={100}/></label><label>{t("التصنيف","Category")}<select name="category" defaultValue={category}><option value="">{t("الكل","All")}</option>{Array.from(new Set(c.projects.map(p=>tr(p.category)))).map(x=><option key={x}>{x}</option>)}</select></label><button className="pill">{t("بحث","Search")}</button></form><div className="projects">{visible.map((p,i)=><a className="project" key={p.slug} href={'/work/'+p.slug+suffix}><div className="project-cover">{p.image?<img src={p.image} alt={tr(p.name)} loading="lazy"/>:<div className="typecover">{tr(p.name)}</div>}</div><div className="project-info"><small>0{i+1} / {tr(p.category)}</small><h3>{tr(p.name)} <span>↗</span></h3><p>{tr(p.role)}</p></div></a>)}</div>{!visible.length&&<p>{t("لا توجد نتائج مطابقة","No matching projects")}</p>}</>)}{section('writing','04',t('الكلمة الأولى تصنع الفرق','Words that make you stop'),<div className="writing-grid">{c.samples.map((s,i)=><blockquote key={i}><small>0{i+1} / COPY</small><p>{tr(s)}</p></blockquote>)}</div>,true)}{c.projects.some(p=>p.videos?.length)&&section('reels','05',t('ريلز وحملات','Reels & campaigns'),<div className="cards">{c.projects.map(p=>(p.videos||[]).map((v,i)=><video key={p.slug+':'+i} src={v} controls preload="none"/>))}</div>)}{section('workflow','06',t('مش بوستات متفرقة — سيستم','Not random posts — a system'),<div className="workflow">{c.workflow.map((w,i)=><article key={i}><strong>0{i+1}</strong><h3>{tr(w)}</h3></article>)}</div>)}{c.projects.find(p=>p.slug==='aymetra')&&section('founder','07','Aymetra X',<div className="split"><div><p className="lead">{tr(c.projects.find(p=>p.slug==='aymetra')!.about)}</p><a className="pill ivory" href={"/work/aymetra"+suffix}>{t('قصة المشروع','The story')} ↗</a></div><div className="founder-mark">AX.</div></div>,true)}{c.testimonials.length>0&&section('testimonials','08',t('آراء العملاء','Client testimonials'),<div className="cards">{c.testimonials.map((x,i)=><blockquote key={i}>{tr(x.quote)}<footer>{x.name}</footer></blockquote>)}</div>)}</>}{section('contact','09',t('خلينا نشتغل.','Let’s work together.'),<div className="split"><div><p className="lead">{t('عندك فكرة؟ خلينا نحولها لمحتوى له هدف.','Have an idea? Let’s turn it into content with purpose.')}</p><div className="links"><a href={c.whatsapp}>WhatsApp ↗</a><a href={'mailto:'+c.email}>{c.email}</a><a href={c.linkedin}>LinkedIn ↗</a><a href={c.instagram}>Instagram ↗</a><a href={c.pdf} download>{t('تحميل البورتفوليو PDF','Download portfolio PDF')} ↓</a></div></div><form method="post" action="/api/contact"><input type="hidden" name="lang" value={lang}/><label>{t('الاسم','Name')}<input name="name" required maxLength={100}/></label><label>{t('البريد','Email')}<input name="email" type="email" required maxLength={200}/></label><label>{t("الشركة (اختياري)","Company (optional)")}<input name="company" maxLength={120}/></label><label>{t("الخدمة المطلوبة","Service")}<select name="service"><option value="">{t("اختر خدمة","Select a service")}</option>{c.skills.map((x,i)=><option key={i}>{tr(x)}</option>)}</select></label><label>{t("الهاتف (اختياري)","Phone (optional)")}<input name="phone" type="tel" maxLength={40}/></label><label>{t('تفاصيل المشروع','Project details')}<textarea name="message" required maxLength={2000}/></label><input className="trap" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true"/><button className="pill" type="submit">{t('إرسال طلب تعاون','Send inquiry')} ↗</button><p role="status">{notice==='sent'?t("تم إرسال طلبك","Request sent"):notice==='failed'?t("تعذر الإرسال، تواصل عبر واتساب.","Unable to send. Please use WhatsApp."):""}</p></form></div>)}<footer className="end"><span>SHAHD SALEH © 2026</span><span className="developer-credit">{t('تصميم وتطوير بواسطة','Designed & developed by')} <a href="https://aymetrax.com/" target="_blank" rel="noopener noreferrer">Aymetra X ↗</a></span><a href="/admin">{t('الإدارة','Admin')}</a></footer></main>}
+import type { Content, Project } from '../lib/content';
+
+type Language = 'ar' | 'en';
+type Props = {
+  c: Content;
+  project?: Project;
+  lang?: Language;
+  notice?: string;
+  query?: string;
+  category?: string;
+};
+
+const collection = 'The Signature Collection';
+const covers: Record<string, string> = {
+  '/work/79.jpeg': '/work/79-cover.webp',
+  '/work/90.jpeg': '/work/90-cover.webp',
+  '/work/98.jpeg': '/work/98-cover.webp',
+  '/work/106.jpeg': '/work/106-cover.webp',
+};
+
+export default function Portfolio({ c, project, lang = 'ar', notice, query = '', category = '' }: Props) {
+  const ar = lang === 'ar';
+  const t = (arabic: string, english: string) => ar ? arabic : english;
+  const suffix = ar ? '' : '?lang=en';
+  const home = '/' + suffix;
+  const path = project ? '/work/' + project.slug : '/';
+  const marker = <span className="link-mark" aria-hidden="true" />;
+  const matches = c.projects.filter(p => (!category || p.category[lang] === category) &&
+    (!query || [p.name[lang], p.category[lang], p.role[lang]].join(' ').toLowerCase().includes(query.toLowerCase())));
+  const projectLink = (p: Project) => '/work/' + p.slug + suffix;
+  const next = project && c.projects.length > 1
+    ? c.projects[(c.projects.indexOf(project) + 1) % c.projects.length]
+    : undefined;
+  const number = new Intl.NumberFormat('en-US');
+  const results = [...c.performance].sort((a, b) => b.views - a.views);
+  const views = results.reduce((sum, item) => sum + item.views, 0);
+  const engagements = results.reduce((sum, item) => sum + item.engagement, 0);
+
+  return <div className="signature" lang={lang} dir={ar ? 'rtl' : 'ltr'}>
+    <a className="skip" href="#main">{t('انتقل إلى المحتوى', 'Skip to content')}</a>
+    <header className="site-header">
+      <div className="frame header-inner">
+        <a className="wordmark" href={home} aria-label={t('شهد صالح، الرئيسية', 'Shahd Saleh, home')}>
+          <span className="monogram" aria-hidden="true">S<span>.</span></span>
+          <span lang="en" dir="ltr">SHAHD <b>SALEH</b></span>
+        </a>
+        <nav aria-label={t('التنقل الرئيسي', 'Main navigation')}>
+          <a href={home + '#work'}>{t('الأعمال', 'Work')}</a>
+          {c.performance.length > 0 && <a href={home + '#results'}>{t('النتائج', 'Results')}</a>}
+          <a href={home + '#about'}>{t('عن شهد', 'About')}</a>
+          <a href={home + '#contact'}>{t('تواصل', 'Contact')}</a>
+        </nav>
+        <a className="language" href={path + (ar ? '?lang=en' : '?lang=ar')} lang={ar ? 'en' : 'ar'}>
+          {t('EN', 'عربي')}
+        </a>
+      </div>
+    </header>
+
+    <main id="main">
+      {project ? <>
+        <section className="case-hero">
+          <div className="frame case-intro">
+            <a className="text-link" href={home + '#work'}>{t('كل الأعمال', 'All work')} {marker}</a>
+            <div className="category">{project.category[lang]}</div>
+            <h1>{project.name[lang]}</h1>
+            <p>{project.about[lang]}</p>
+          </div>
+        </section>
+        <section className="frame case-body">
+          <div>
+            <div className="case-block"><h2>{t('التحدي', 'The challenge')}</h2><p>{project.challenge[lang]}</p></div>
+            <div className="case-block"><h2>{t('دوري في المشروع', 'My role')}</h2><p>{project.role[lang]}</p></div>
+            {project.steps.length > 0 && <div className="case-block">
+              <h2>{t('كيف نفّذنا العمل؟', 'How the work came together')}</h2>
+              <ol className="steps">{project.steps.map((step, i) => <li key={i}>{step[lang]}</li>)}</ol>
+            </div>}
+            {project.result?.[lang] && <div className="case-block outcome"><h2>{t('النتيجة', 'The outcome')}</h2><p>{project.result[lang]}</p></div>}
+            {project.url && <a className="button button-dark" href={project.url} target="_blank" rel="noopener noreferrer">{t('زيارة المشروع', 'Visit project')} {marker}</a>}
+          </div>
+          {project.image && <figure className="case-proof">
+            <a href={project.image} data-evidence target="_blank" rel="noopener noreferrer">
+              <img src={project.image} alt={t('لقطة من مشروع ', 'Project screenshot for ') + project.name[lang]} width={1112} height={1538} decoding="async" />
+            </a>
+            <figcaption>{t('لقطة من العمل · افتحها بالحجم الكامل', 'From the project · open full size')}</figcaption>
+          </figure>}
+        </section>
+        {!!project.samples?.length && <section className="frame writing section-space">
+          <h2>{t('عينات من الكتابة', 'Writing samples')}</h2>
+          <div className="writing-list">{project.samples.map((sample, i) => <blockquote key={i}>{sample[lang]}</blockquote>)}</div>
+        </section>}
+        {!!project.videos?.length && <section className="frame section-space">
+          <h2>{t('الفيديوهات', 'Videos')}</h2>
+          <div className="videos">{project.videos.filter(Boolean).map((video, i) => <video key={i} src={video} controls preload="none" playsInline />)}</div>
+        </section>}
+        {next && <a className="next-case frame" href={projectLink(next)}>
+          <span><small>{t('المشروع التالي', 'Next case study')}</small><strong>{next.name[lang]}</strong></span>{marker}
+        </a>}
+      </> : <>
+        <section className="hero">
+          <div className="frame hero-inner">
+            <div className="hero-copy">
+              <p className="collection" lang="en" dir="ltr">{collection}</p>
+              <h1>{c.name[lang]}</h1>
+              <p className="hero-role">{c.title[lang]}</p>
+              <p className="hero-note">{c.tagline[lang]}</p>
+              <div className="hero-actions">
+                <a className="button button-ivory" href="#work">{t('استكشف الأعمال', 'Explore the work')} {marker}</a>
+                {c.pdf && <a className="text-link" href={c.pdf} download>{t('البورتفوليو PDF', 'Portfolio PDF')} <span aria-hidden="true">↓</span></a>}
+              </div>
+            </div>
+            <figure className="hero-image">
+              <img src={c.portrait || '/signature-cover.webp'} alt={c.portrait ? c.name[lang] : ''} width={1200} height={800} fetchPriority="high" />
+            </figure>
+          </div>
+        </section>
+
+        <section className="frame section-space" id="work">
+          <div className="section-head">
+            <div><h2>{t('أعمال مختارة', 'Selected work')}</h2>
+              <p>{t('مشروعات في استراتيجية المحتوى، والكتابة، وإدارة التنفيذ.', 'Projects across content strategy, copywriting and production.')}</p></div>
+            <form method="get" action="/#work" className="filter" role="search" aria-label={t('البحث في الأعمال', 'Search work')}>
+              {lang === 'en' && <input type="hidden" name="lang" value={lang} />}
+              <label><span>{t('البحث', 'Search')}</span><input name="q" defaultValue={query} maxLength={100} /></label>
+              <label><span>{t('التصنيف', 'Category')}</span><select name="category" defaultValue={category}>
+                <option value="">{t('كل التصنيفات', 'All categories')}</option>
+                {Array.from(new Set(c.projects.map(item => item.category[lang]))).map(item => <option key={item}>{item}</option>)}
+              </select></label>
+              <button type="submit" className="button button-dark">{t('عرض', 'Apply')}</button>
+            </form>
+          </div>
+          {matches.length ? <div className="project-list">
+            {matches.map((p, i) => <article key={p.slug} className="project-entry">
+              <a href={projectLink(p)}>
+                <div className={'project-art ' + (p.image ? '' : 'type-art')}>
+                  {p.image ? <img src={Object.hasOwn(covers, p.image) ? covers[p.image] : p.image} alt="" width={720} height={350} loading="lazy" decoding="async" />
+                    : <span>{p.name[lang]}</span>}
+                </div>
+                <div className="project-summary">
+                  <p className="category">{p.category[lang]}</p>
+                  <h3>{p.name[lang]}</h3>
+                  <p>{p.role[lang]}</p>
+                  <span className="case-link">{t('اقرأ دراسة الحالة', 'Read case study')} {marker}</span>
+                </div>
+                <span className="project-index" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              </a>
+            </article>)}
+          </div> : <p className="empty-state">{t('لا توجد أعمال تطابق البحث.', 'No projects match your search.')} <a href={home + '#work'}>{t('عرض كل الأعمال', 'View all work')}</a></p>}
+        </section>
+
+        {results.length > 0 && <section className="results section-space" id="results">
+          <div className="frame">
+            <div className="section-head"><div><h2>{t('نتائج المحتوى', 'Content performance')}</h2>
+              <p>{t('إجمالي أداء المنشورات المختارة أدناه، حسب إحصاءات المنصة.', 'Combined performance for the posts below, as reported by the platform.')}</p></div></div>
+            <dl className="metrics">
+              <div><dt>{t('المشاهدات', 'Views')}</dt><dd>{number.format(views)}</dd></div>
+              <div><dt>{t('التفاعلات', 'Engagements')}</dt><dd>{number.format(engagements)}</dd></div>
+              <div><dt>{t('التفاعلات ÷ المشاهدات', 'Engagements / views')}</dt><dd>{views ? (100 * engagements / views).toFixed(2) + '%' : '—'}</dd></div>
+            </dl>
+            <div className="result-list">
+              {results.map((r, i) => <article className="result-row" key={i}>
+                <a className="evidence-thumb" href={r.image} data-evidence target="_blank" rel="noopener noreferrer"
+                  aria-label={t('فتح إثبات: ', 'Open evidence: ') + r.title[lang]}>
+                  <img src={r.image} alt="" width={718} height={1600} loading="lazy" decoding="async" />
+                </a>
+                <div className="result-copy"><h3>{r.title[lang]}</h3>
+                  <div className="track" aria-hidden="true"><span style={{ width: (100 * r.views / Math.max(1, results[0].views)) + '%' }} /></div>
+                </div>
+                <p className="result-value"><strong>{number.format(r.views)}</strong> {t('مشاهدة', 'views')}</p>
+                <p className="result-value"><strong>{number.format(r.engagement)}</strong> {t('تفاعل', 'engagements')}</p>
+              </article>)}
+            </div>
+          </div>
+        </section>}
+
+        <section id="about" className="frame section-space about">
+          <div><h2>{t('عن شهد', 'About Shahd')}</h2><p className="about-bio">{c.bio[lang]}</p>
+            {c.philosophy[lang] && <blockquote>{c.philosophy[lang]}</blockquote>}
+            {!!c.stats.length && <dl className="profile-stats">{c.stats.map((s, i) => <div key={i}><dt>{s.label[lang]}</dt><dd>{s.value}</dd></div>)}</dl>}
+          </div>
+          <div><h3>{t('مجالات العمل', 'Areas of practice')}</h3>
+            <ul className="practice">{c.skills.map((skill, i) => <li key={i}>{skill[lang]}</li>)}</ul>
+            {!!c.workflow.length && <details className="workflow"><summary>{t('منهجية العمل', 'How I work')}</summary>
+              <ol className="steps">{c.workflow.map((step, i) => <li key={i}>{step[lang]}</li>)}</ol></details>}
+            {!!c.tools.length && <p className="tools">{c.tools.join(' · ')}</p>}
+          </div>
+        </section>
+        {!!c.samples.length && <section className="writing-band"><div className="frame writing section-space">
+          <h2>{t('من دفتر الكتابة', 'From the writing desk')}</h2>
+          <div className="writing-list">{c.samples.map((sample, i) => <blockquote key={i}>{sample[lang]}</blockquote>)}</div>
+        </div></section>}
+        {!!c.testimonials.length && <section className="frame writing section-space">
+          <h2>{t('آراء العملاء', 'Client notes')}</h2>
+          <div className="writing-list">{c.testimonials.map((item, i) => <figure key={i}><blockquote>{item.quote[lang]}</blockquote><figcaption>{item.name}</figcaption></figure>)}</div>
+        </section>}
+      </>}
+
+      <section className="contact section-space" id="contact">
+        <div className="frame contact-inner">
+          <div><h2>{t('نتكلم عن مشروعك؟', 'Let’s talk about your project.')}</h2>
+            <div className="contact-links">
+              <a href={'mailto:' + c.email} dir="ltr">{c.email}</a>
+              {c.whatsapp && <a href={c.whatsapp}>WhatsApp {marker}</a>}
+              {c.linkedin && <a href={c.linkedin}>LinkedIn {marker}</a>}
+              {c.instagram && <a href={c.instagram}>Instagram {marker}</a>}
+            </div>
+          </div>
+          <form className="contact-form" method="post" action="/api/contact">
+            <input type="hidden" name="lang" value={lang} />
+            <label>{t('الاسم', 'Name')}<input name="name" autoComplete="name" required maxLength={100} /></label>
+            <label>{t('البريد الإلكتروني', 'Email')}<input name="email" type="email" autoComplete="email" required maxLength={200} /></label>
+            <label>{t('الشركة (اختياري)', 'Company (optional)')}<input name="company" autoComplete="organization" maxLength={120} /></label>
+            <label>{t('الخدمة', 'Service')}<select name="service"><option value="">{t('اختر الخدمة', 'Select a service')}</option>{c.skills.map((x, i) => <option key={i}>{x[lang]}</option>)}</select></label>
+            <label>{t('الهاتف (اختياري)', 'Phone (optional)')}<input name="phone" type="tel" autoComplete="tel" maxLength={40} /></label>
+            <label className="message">{t('تفاصيل المشروع', 'Project details')}<textarea name="message" rows={3} required maxLength={2000} /></label>
+            <input hidden name="website" tabIndex={-1} autoComplete="off" />
+            <button className="button button-ivory" type="submit">{t('إرسال طلب تعاون', 'Send an inquiry')} {marker}</button>
+            {notice === 'sent' && <p role="status">{t('تم إرسال طلبك.', 'Your inquiry was sent.')}</p>}
+            {notice === 'failed' && <p role="alert">{t('تعذر الإرسال الآن. يمكنك التواصل عبر البريد أو واتساب.', 'Sending failed. You can reach me by email or WhatsApp.')}</p>}
+          </form>
+        </div>
+      </section>
+    </main>
+    <footer className="site-footer"><div className="frame footer-inner">
+      <span>© {new Date().getFullYear()} {c.name[lang]}</span>
+      <a href="https://aymetrax.com/" target="_blank" rel="noopener noreferrer">{t('تصميم وتطوير', 'Design & development')} · Aymetra X {marker}</a>
+      <a href="/admin">{t('الإدارة', 'Admin')}</a>
+    </div></footer>
+    <dialog className="evidence-dialog" aria-label={t('عرض الصورة', 'Image preview')}>
+      <form method="dialog"><button type="submit" aria-label={t('إغلاق الصورة', 'Close image')}>×</button></form>
+    </dialog>
+  </div>;
+}

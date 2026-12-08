@@ -1,22 +1,52 @@
-# Test report — 3.1
+# تقرير تنفيذ واختبارات Shahd Saleh V5
 
-Source: user-provided shahd-portfolio-main (2).zip. It contained a broken components/Portfolio.tsx consisting only of the footer. Reconstructed full public component from the earlier hotfix and made it a Server Component. Original production deployment was not modified.
+تاريخ الاختبار **8 ديسمبر 2026**. بدأ العمل من الملف المرفق الموافق للالتزام `9e411ac055f244c2af2225e863a472eb623c5316`، وهو الالتزام الذي أعاده استعلام فرع `main`. استجاب الموقع المنشور وصفحة الإدارة للقراءة العامة. جميع اختبارات V5 أُجريت محليًا على الكود المسلّم.
 
-## Executed locally
-- TypeScript transpile syntax diagnostics across 19 TS/TSX files: pass (not full type checking).
-- Strict TypeScript check for lib/content.ts and lib/public-content.ts: pass.
-- Offline JSX fixture rendering: 14 Arabic/English home, project and filter fixtures; media existence, fallback normalization and arithmetic checks: pass. Total 772,020 views, 47,499 engagements, 6.15% engagement/views.
-- Chromium with page JavaScript disabled: 25 viewport/page combinations (320,360,412,768,1440 px). Header, title, footer, attribution, form, selected results and no horizontal overflow: pass after correcting RTL off-screen honeypot CSS. These are generated HTML fixtures, not Next production pages. Screenshots inspected for 360px Arabic and 1440px English.
-- Mocked authentication/contact route tests: 12 scenarios including alternate email, unauthorized account, credentials, rate limit, role query failure, origin rejection, native form, JSON form, invalid email, and spam honeypot: pass. No real Supabase session tested.
+## ما تغير
 
-## Blocked / not complete
-- npm registry DNS unavailable in execution environment (`curl: Could not resolve host: registry.npmjs.org`). Full dependencies could not be installed; full Next.js build, project-wide typecheck and npm audit cannot be certified. Earlier 2 dependency advisories remain unverified. Removed unused Framer Motion dependency; this is not a security audit result.
-- No live credentials, actual RLS or real Supabase test, Android hardware/WebView, iOS Safari, or production deployment tests. Blank screen cause on affected real devices is not reproduced. Server-rendering and overflow fixes address confirmed source issues and plausible failure modes, not guaranteed universal compatibility.
-- Visual CMS uses the existing JSONB schema; server-side drafts/revisions, granular admin roles, advanced traffic dashboards, comprehensive media library, full SEO/security audit and Lighthouse remain incomplete. Existing performance evidence and all source data are preserved. Local drafts are device-specific. Extra administrator authorization is opt-in and grants full owner permissions.
-- This is a substantial reliability and usability release, not a certification of all V3 requirements. Verify deployment before treating it as production-ready.
+- تصميم تحريري جديد بالعاجي والأحمر العنابي مستوحى من المطبوعات. يحتوي على غلاف زخرفي مولد خصيصًا للنسخة، ويستخدم الصورة الشخصية الحالية عند ضبطها من لوحة الإدارة. خط Alexandria متاح محليًا بالعربية والإنجليزية مع ترخيص OFL.
+- واجهة أعمال قابلة للبحث والتصفية، ودراسات حالة تعرض التحدي والدور وخطوات التنفيذ والنتيجة حين تكون مسجلة. قسم النتائج يعرض أرقام العينات وإثباتاتها، ويتيح تكبير الصور مع إمكانية فتحها مباشرة من دون JavaScript.
+- لوحة إدارة جديدة لتحرير المحتوى والنتائج والمشاريع باللغتين، وترتيبها، وحفظ مسودة على المتصفح، والنشر، ورفع الوسائط، وقراءة طلبات التعاون. تُحفظ الحقول القديمة غير المتأثرة عند النشر الجزئي.
+- عرض الخادم يُبقي المحتوى وروابطه ونموذج التواصل متاحة دون JavaScript. يستخدم الموقع محتواه المرفق عند تعذر قراءة Supabase، وتظل التحريكات اختيارية وتحترم إعداد تقليل الحركة.
+- دخول بنموذج HTTP عادي وتحويل نسبي بعد الطلب، مع جلسة HTTP-only وفحص عضوية المالك قبل كتابة كوكي تسجيل الدخول. صُحح اختلاف عنوان Next الداخلي وعنوان المتصفح عند التحقق من الطلبات. يتعامل الخادم مع انتهاء الجلسة وانقطاع الاتصال، ويمنع تخزين صفحات الإدارة مؤقتًا.
+- بقي الدومين وروابط المشاريع وأسماء متغيرات Vercel وSupabase ومخطط البيانات القائم وحقوق تطوير Aymetra X. لم تُنفّذ كتابة على GitHub أو Vercel أو Supabase الإنتاجي.
 
-## V4 checks (2026-12-08)
-Passed: 14 offline HTML render fixtures with arithmetic/media/normalization checks; 12 mocked auth/contact scenarios; 25 Chromium layout fixtures at 320/360/412/768/1440 widths with JS disabled, zero measured horizontal overflow; optional lightbox/strategy disclosure with regular and reduced motion; syntax transpilation of 19 TS/TSX files; node --check for editorial.js. Reviewed desktop and mobile fixture screenshots and increased mobile cover height to prevent clipping. These use an offline renderer, not Next.js production runtime. npm registry DNS failed (EAI_AGAIN), so dependency installation, npm audit, full tsc, Next build, actual Android/iOS device testing, live Supabase login, and production verification remain untested. No claim that the previous device-specific login problem is resolved. V4 does not implement every requested new CMS/analytics or animation feature; existing 3.1 CMS retained. No live deployment or database modifications performed.
+## الاختبارات التي نُفذت
 
-## Alexandria typography update
-CSS switched to Alexandria through Google Fonts with display=swap and system fallbacks. ZIP integrity and CSS syntax checked locally. External font fetching and actual font layout, Next build and production devices were not verified in this environment.
+| الاختبار | النتيجة |
+| --- | --- |
+| تثبيت نظيف، `npm ci` | نجح من ملف القفل على Node.js 24.22.3 |
+| بناء Next.js 15.5.29 | نجح في نسخة نظيفة بلا متغيرات Supabase، ونجح مع خادم Supabase التجريبي |
+| `npm run typecheck` | نجح مع `strict: true` وفحص الأنواع أثناء البناء |
+| `npm test` | نجحت 14 عينة عرض مستقلة باللغتين، مع مطابقة المسارات والبيانات وحساب 772,020 مشاهدة و47,499 تفاعلًا و6.15% تفاعلات إلى مشاهدات في المحتوى المرفق |
+| Chromium 158 على بناء Next.js الفعلي | نجحت 42 حالة عرض مع تعطيل JavaScript، موزعة على 6 مسارات و7 عروض من 320 إلى 1440 بكسل. العناوين واللغة والروابط ظهرت بلا تجاوز أفقي |
+| واجهة الموقع مع JavaScript | نجح تحميل Alexandria محليًا، وفحص العرض بمحاكاة Pixel 7، وتقليل الحركة، وفتح الإثبات وإغلاقه بـ Escape وإعادة التركيز، والبحث والانتقال بين الحالات و404 والـ Sitemap وRobots |
+| الدخول والجلسات | نجح الدخول بحسابي مالك في سياقي سطح مكتب وPixel 7 مستقلين، والتحقق من بقاء الجلسة بعد إعادة التحميل، ورفض بيانات اعتماد خاطئة وحساب بلا صلاحية، والتحقق من `HttpOnly` و`SameSite=Lax`، وخروج جلسة دون إسقاط الأخرى. استُخدم تطبيق Next.js الحقيقي وSDK الحقيقي مع خادم Supabase محلي محاكى |
+| الإدارة | نجحت المسودة والاستعادة والنشر وانعكاسه على الصفحة العامة، ورفض حفظ مسودة قديمة بعد نشر آخر، وحفظ مفتاح بيانات قديم، وعرض طلب وارد ورفض ملف وسائط بصيغة مزيفة ورفع WebP سليم على الخادم المحاكى |
+| التواصل والأمان | نجحت اختبارات مصدر الطلب، والمدخلات، وحد حجم الطلب، وحقل اصطياد الرسائل الآلية، وحد الإرسال لكل بريد، والإرسال الأصلي من المتصفح. تحققت الترويسات الأمنية وغياب أخطاء JavaScript غير المعالجة ومخالفات CSP في المسارات المتصفحة |
+| توقف خادم البيانات | استمرت الصفحة العامة في عرض المحتوى الاحتياطي |
+| SQL عبر PostgreSQL/PGlite | نجاح تطبيق دالة V5 مرتين، وحفظ البيانات السابقة، والتحقق من عزل الزائر ودور المالك، ومنع غير المالك من النشر والرفع، وفشل النشر على إصدار قديم، والسماح بالإرسال لدور الخادم مع تطبيق حده |
+| فحص الاعتماديات | أبلغ `npm audit` عن صفر ثغرات معروفة وقت الفحص. أزيلت حزم إعدادات CSS غير المستخدمة وثُبّت إصدار PostCSS المعالَج عبر ملف القفل |
+
+## قياس Lighthouse
+
+أُجريت جولة محلية واحدة على الصفحة الرئيسية لبناء Next.js الإنتاجي مع خادم البيانات المحاكى وإعداد الهاتف في Lighthouse 13.7.0. هذه نتائج مختبرية. سرعة Supabase وVercel وشبكة المستخدم تُقاس ميدانيًا بعد النشر.
+
+| المقياس | النتيجة |
+| --- | --- |
+| الأداء | 97 / 100 |
+| سهولة الوصول | 100 / 100 |
+| الممارسات الجيدة | 100 / 100 |
+| SEO | 100 / 100 |
+| LCP | 2.49 ثانية |
+| FCP | 0.76 ثانية |
+| CLS | 0.009 |
+| TBT | 101 مللي ثانية |
+| حجم النقل الكلي خلال الجولة | 596 KiB |
+
+## ما يحتاج تحققًا في بيئة الإنتاج
+
+- جهاز Android فعلي، وAndroid WebView قديم، وSafari على iPhone خارج نطاق الاختبارات المنفذة. اختبارات Chromium تثبت سلوك الكود في المحاكاة، ولم يُعاد إنتاج الشاشة الفارغة على الأجهزة التي ظهرت عليها سابقًا.
+- اختبارات الدخول والنشر والرفع أجريت محليًا مع خادم محاكى، واختبارات SQL أجريت على قاعدة تجريبية مستقلة. يلزم اختبار قبول بحساب مالك حقيقي على نسخة معاينة للتحقق من إعدادات مشروع Supabase الفعلية والجلسة عبر HTTPS.
+- يُنصح بتثبيت دالة `supabase/v5-publish.sql` لفرض مقارنة الإصدار داخل قاعدة البيانات عند النشر المتزامن. للعمل دونها، يبقى فحص إصدار قبل الكتابة مع احتمال السباق إذا تزامنت الكتابتان.
+- حماية التواصل الحالية تعتمد على حد لكل بريد وحقل آلي للتحقق. عداد الزيارات تقريبي ويمكن أن يتأثر بالطلبات الآلية، وCSP يسمح بمقاطع Next المضمنة. يغطّي الفحص الكود والاعتماديات والسلوك المحدد أعلاه.
