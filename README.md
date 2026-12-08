@@ -16,3 +16,9 @@ Run `npm install`, `npm run typecheck`, `npm test`, `npm run build`, `npm audit`
 
 ## Content and administration
 Public content is server-rendered; language, filtering and contact form use ordinary links/forms. Images open in a separate tab. A small optional client component records visits; it does not control visibility. The visual CMS uses the existing portfolio JSONB field and owner authorization, with local drafts, editable lists, uploads up to 4 MB and publish. Data already stored in Supabase takes priority. No claims of sales or unique reach are made from post views. Existing images/PDF are retained. No invented testimonials or personal photo.
+
+## V4 — Cairo Editorial
+Based on the previously delivered Signature 3.1 ZIP, not a fresh clone of production. Preserve a copy of current main before overlaying. Upload the full archive contents to the existing repository root; no new database migration is required if the 3.1 schema is already applied. Existing owner grants, environment names and URLs are unchanged. If the production database differs from 3.1, compare README and schema first; never reset data. The public experience is server-rendered; the optional editorial.js enhancement adds motion, counters and a native-dialog image viewer. If it fails, all text, links and native forms remain available. The owner CMS is carried forward with login input improvements. Check Vercel Ready, the actual public page on affected Android phones, and login with a newly started session. Do not expose passwords or secret keys.
+
+## Typography
+The public portfolio and admin use Alexandria via Google Fonts CSS, with system fallbacks if font delivery fails. No new environment variables or SQL migrations are required.

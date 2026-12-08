@@ -1,5 +1,6 @@
 import './style.css';
 import type { Metadata } from 'next';
+import Script from 'next/script';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://shahdsaleh.vercel.app'),
@@ -27,7 +28,7 @@ export default function Layout({
 }) {
   return (
     <html lang="ar" dir="rtl">
-      <body>{children}</body>
+      <body>{children}<Script src="/editorial.js" strategy="afterInteractive" /></body>
     </html>
   );
 }
